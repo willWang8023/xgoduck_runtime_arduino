@@ -7,6 +7,7 @@ import httpx
 from app_paths import DATA
 from duck_sound import DuckSoundPlayer
 from local_ipc import request as local_ipc_request
+from yunxi_custom import resolve_wake_cue
 
 BATTERY_EMPTY_V = 6.6
 BATTERY_FULL_V = 8.4
@@ -28,7 +29,7 @@ def application_type(base, runtime):
             return self.config.get('wake_phrase') or ('Hi Luka' if self._lang() == 'en' else '小鸭小鸭')
 
         def _play_wake_sound(self):
-            self.audio.play_wav(str(WAKE_CUE))
+            self.audio.play_wav(str(resolve_wake_cue(WAKE_CUE)))
 
         def _handle_tts(self, data):
             if (data.get('state') == 'stop'

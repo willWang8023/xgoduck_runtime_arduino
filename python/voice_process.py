@@ -23,6 +23,7 @@ from onboarding import Onboarding, ota_url
 from speech_mouth import SpeechMouthPublisher
 from mouth_ipc import MouthSender
 from connection_sounds import ConnectionSounds
+from yunxi_custom import claim_network_once, claim_welcome_once
 from duck_sound import DuckSoundPlayer
 from capture_channels import CaptureChannels, hardware_channels
 from audio_devices import capture_capabilities, aec_playback_transform
@@ -210,6 +211,22 @@ class Runtime:
             if (event == 'binding_required' or not self.audio_ready or player is None or getattr(app, '_closing', False)
                     or getattr(app, 'state', None) not in ('idle', 'listening')):
                 return False
+            if event == 'network':
+                net_wav = claim_network_once()
+                if net_wav is not None:
+                    try:
+                        await asyncio.to_thread(app.audio.play_wav, str(net_wav))
+                        return True
+                    except Exception as exc:
+                        print('[yunxi-custom] network cue fallback:', type(exc).__name__, flush=True)
+            if event == 'voice_service' and getattr(app, 'state', None) == 'idle':
+                welcome_wav = claim_welcome_once()
+                if welcome_wav is not None:
+                    try:
+                        await asyncio.to_thread(app.audio.play_wav, str(welcome_wav))
+                        return True
+                    except Exception as exc:
+                        print('[yunxi-custom] welcome playback fallback:', type(exc).__name__, flush=True)
             await player.play(kind, software_gain=gain)
             return True
         if event not in ('network', 'binding_required'): return False
@@ -225,8 +242,15 @@ class Runtime:
                 pause = bytes(sample_rate)  # Half a second of mono PCM16.
                 pcm = pause.join([pcm] * 3)
             else:
-                pcm = sound_pcm(kind, os.environ.get('DUCK_DEVICE_ID', 'XGO-Duck'), 0, sample_rate, cfg['output_gain_db'])
-                pcm = amplify_sound(pcm, gain, cfg['output_gain_db'])
+                custom_wav = claim_network_once()
+                if custom_wav is not None:
+                    import wave
+                    with wave.open(str(custom_wav), 'rb') as wf:
+                        sample_rate = wf.getframerate()
+                        pcm = wf.readframes(wf.getnframes())
+                else:
+                    pcm = sound_pcm(kind, os.environ.get('DUCK_DEVICE_ID', 'XGO-Duck'), 0, sample_rate, cfg['output_gain_db'])
+                    pcm = amplify_sound(pcm, gain, cfg['output_gain_db'])
             token = self.gate.acquire()
             try:
                 with self.bench.lock:

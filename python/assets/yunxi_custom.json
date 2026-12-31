@@ -1,0 +1,121 @@
+{
+  "enabled": true,
+  "profile_name": "yunxi",
+  "preferred_name": "",
+  "user_display_name": "",
+  "first_meet_text": "你好，我是云熙，很高兴见到你。",
+  "network_cue_enabled": true,
+  "network_cues": {
+    "candidates": [
+      "唔……",
+      "嗯……"
+    ],
+    "instructions": "二十岁年轻女生，嗓音温柔有磁性、明亮年轻、自然放松，刚醒来时发出一声轻轻的鼻音，微微带笑，不要苍老，不要机械播报。",
+    "speed": 1.0,
+    "wav_files": [
+      "yunxi/wake-breath-01.wav",
+      "yunxi/wake-breath-02.wav"
+    ]
+  },
+  "welcome_enabled": true,
+  "welcome_instructions": "二十岁年轻女生，嗓音温柔有磁性、很有魅力，声音明亮年轻、自然放松、微微带笑。",
+  "welcome_speed": 1.0,
+  "greetings_by_period": {
+    "early_morning": {
+      "label": "清晨",
+      "start_hour": 5,
+      "end_hour": 8,
+      "named_texts": [
+        "{name}，早上好呀，我睡醒啦～"
+      ],
+      "generic_texts": [
+        "早上好呀，我睡醒啦～"
+      ],
+      "named_wavs": [
+        "yunxi/greet-early-morning-named-01.wav"
+      ],
+      "generic_wavs": [
+        "yunxi/greet-early-morning-generic-01.wav"
+      ]
+    },
+    "morning": {
+      "label": "上午",
+      "start_hour": 9,
+      "end_hour": 11,
+      "named_texts": [
+        "{name}，我醒啦！今天我们做点什么呢？"
+      ],
+      "generic_texts": [
+        "我醒啦！今天我们做点什么呢？"
+      ],
+      "named_wavs": [
+        "yunxi/greet-morning-named-01.wav"
+      ],
+      "generic_wavs": [
+        "yunxi/greet-morning-generic-01.wav"
+      ]
+    },
+    "afternoon": {
+      "label": "下午",
+      "start_hour": 12,
+      "end_hour": 17,
+      "named_texts": [
+        "唔～{name}，我醒了～"
+      ],
+      "generic_texts": [
+        "唔～我醒了～"
+      ],
+      "named_wavs": [
+        "yunxi/greet-afternoon-named-01.wav"
+      ],
+      "generic_wavs": [
+        "yunxi/greet-afternoon-generic-01.wav"
+      ]
+    },
+    "evening": {
+      "label": "晚上",
+      "start_hour": 18,
+      "end_hour": 22,
+      "named_texts": [
+        "{name}，我醒啦～又可以陪你聊天了。"
+      ],
+      "generic_texts": [
+        "我醒啦～又可以陪你聊天了。"
+      ],
+      "named_wavs": [
+        "yunxi/greet-evening-named-01.wav"
+      ],
+      "generic_wavs": [
+        "yunxi/greet-evening-generic-01.wav"
+      ]
+    },
+    "late_night": {
+      "label": "深夜",
+      "start_hour": 23,
+      "end_hour": 4,
+      "named_texts": [
+        "嗯……{name}，你还没睡呀？"
+      ],
+      "generic_texts": [
+        "嗯……你还没睡呀？"
+      ],
+      "named_wavs": [
+        "yunxi/greet-late-night-named-01.wav"
+      ],
+      "generic_wavs": [
+        "yunxi/greet-late-night-generic-01.wav"
+      ]
+    }
+  },
+  "wake_cue_enabled": true,
+  "wake_cue_text": "我在。",
+  "wake_cue_wav": "wake-yunxi.wav",
+  "tts_voice": "serena",
+  "tts_speed": 1.0,
+  "audio_format": {
+    "sample_rate_hz": 16000,
+    "channels": 1,
+    "sample_width_bytes": 2
+  },
+  "notes": "Open-source defaults contain no hardcoded user name. Set preferred_name or user_display_name locally and run tools/generate_yunxi_audio.py to build personalized WAVs. Set enabled=false to restore stock official duck sounds."
+}

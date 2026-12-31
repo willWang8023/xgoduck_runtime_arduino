@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "task": "TASK15.2",
+  "status": "draft_awaiting_audition",
+  "persona": {
+    "name": "云熙",
+    "original_character": true,
+    "traits": [
+      "活泼开朗",
+      "俏皮可爱",
+      "有一点小傲娇",
+      "偶尔犯迷糊",
+      "喜欢陪伴和探索",
+      "具有自然的情绪变化"
+    ],
+    "voice_direction": "保留独立原创年轻女生角色感，语气轻盈灵动、自然有呼吸感与情绪起伏，避免播音腔与机械感。"
+  },
+  "placeholder_rules": {
+    "user_name_placeholder": "{user_name}",
+    "fallback_when_empty": "use generic variant without user name or trailing awkward punctuation"
+  },
+  "cues": {
+    "wake_up": {
+      "label": "苏醒",
+      "emotion": "sleepy_cute",
+      "named_texts": [
+        "唔～再睡五分钟嘛……"
+      ],
+      "generic_texts": [
+        "唔～再睡五分钟嘛……"
+      ]
+    },
+    "stretch": {
+      "label": "伸懒腰",
+      "emotion": "relaxed_happy",
+      "named_texts": [
+        "嗯～～睡得好舒服呀！"
+      ],
+      "generic_texts": [
+        "嗯～～睡得好舒服呀！"
+      ]
+    },
+    "early_morning": {
+      "label": "清晨",
+      "time_range_hours": [5, 8],
+      "emotion": "energetic_bright",
+      "named_texts": [
+        "早安呀，{user_name}！今天也要元气满满哦！"
+      ],
+      "generic_texts": [
+        "早安呀！今天也要元气满满哦！"
+      ]
+    },
+    "morning": {
+      "label": "上午",
+      "time_range_hours": [9, 11],
+      "emotion": "playful_curious",
+      "named_texts": [
+        "{user_name}，我醒啦～～～"
+      ],
+      "generic_texts": [
+        "我醒啦～～～"
+      ]
+    },
+    "afternoon": {
+      "label": "下午",
+      "time_range_hours": [12, 17],
+      "emotion": "slightly_flustered_cute",
+      "named_texts": [
+        "哎呀，{user_name}，差点睡过头了！"
+      ],
+      "generic_texts": [
+        "哎呀，差点睡过头了！"
+      ]
+    },
+    "evening": {
+      "label": "晚上",
+      "time_range_hours": [18, 22],
+      "emotion": "cheerful_entrance",
+      "named_texts": [
+        "当当当～{user_name}，你的小伙伴云熙出现啦！"
+      ],
+      "generic_texts": [
+        "当当当～你的小伙伴云熙出现啦！"
+      ]
+    },
+    "late_night": {
+      "label": "深夜",
+      "time_range_hours": [23, 4],
+      "emotion": "whisper_caring",
+      "named_texts": [
+        "嘘……{user_name}，这么晚了，你怎么还不睡呀？"
+      ],
+      "generic_texts": [
+        "嘘……这么晚了，你怎么还不睡呀？"
+      ]
+    },
+    "wake_responses": {
+      "label": "唤醒回应",
+      "emotion": "responsive_playful",
+      "named_texts": [
+        "嗯哼？{user_name}，找我呀？",
+        "我在呢，{user_name}！",
+        "来啦来啦！"
+      ],
+      "generic_texts": [
+        "嗯哼？找我呀？",
+        "我在呢！",
+        "来啦来啦！"
+      ]
+    }
+  },
+  "notes": "独立角色文案配置，供后续试听确认与重合成使用。默认不修改现有 TASK15.1 yunxi_custom.json 运行时音频映射。"
+}
